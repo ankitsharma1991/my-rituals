@@ -1,0 +1,1417 @@
+# MASTER DEVELOPMENT PROMPT — MY RITUALS MOBILE APPLICATION
+
+## 1. Project Overview
+
+Build a premium, modern, lightweight, and scalable multi-religion mobile application named **MY RITUALS**.
+
+**Tagline:** Your Traditions. Your Beliefs. Your Moments.
+
+My Rituals is an inclusive platform designed to connect people with religious practitioners, spiritual educators, religious services, community events, learning opportunities, and tradition-specific materials across India.
+
+The platform must support all religions and communities. It must not be designed specifically for Hinduism or any single religion.
+
+Users should receive a personalised experience based on their selected religion or community during registration. They must also have the freedom to explore other religions and communities.
+
+### Important project scope
+
+This is Phase 1.
+
+Develop ONLY:
+- Android mobile application.
+- iOS mobile application.
+- Mobile application frontend.
+- Backend REST APIs required by the mobile application.
+- Database and backend services.
+- Payment, notification, authentication, and other required integrations.
+
+DO NOT develop:
+- Web application.
+- Admin web dashboard.
+- Desktop application.
+- Separate website or landing page.
+
+We will develop the web application and admin dashboard in Phase 2 using the same backend APIs and database architecture.
+
+---
+
+# 2. Technology Stack
+
+Use the following technologies:
+
+### Mobile application
+- React Native.
+- Expo (latest stable version).
+- TypeScript.
+- Expo Router for navigation.
+- Zustand for lightweight global state management.
+- TanStack Query for API data fetching and caching.
+- Axios for API communication.
+- React Hook Form and Zod for form validation.
+- React Native Reanimated for subtle animations.
+- Expo SecureStore for secure token storage.
+- Expo Notifications for push notifications.
+- FlashList for efficient long lists.
+- Expo Image for image optimisation.
+
+### Backend
+- Laravel (latest stable version).
+- PHP.
+- MySQL.
+- Redis for caching and queues.
+- Laravel Sanctum or secure token-based API authentication.
+- REST API architecture.
+
+### Integrations
+- Razorpay for Indian payment methods.
+- Firebase Cloud Messaging and APNs for push notifications.
+- OTP provider for mobile verification.
+- SMS and email provider.
+- WhatsApp Business API where required and consented.
+- Google Maps or an equivalent maps provider.
+- Cloud storage for images, videos, documents, and certificates.
+- Video conferencing integration for online services and classes.
+
+Keep the architecture modular so individual providers can be replaced without rewriting the application.
+
+---
+
+# 3. Branding and UI Design
+
+The application must look like a professionally designed premium product, not a generic AI-generated application.
+
+### Brand identity
+
+Name: MY RITUALS
+
+Tagline: Your Traditions. Your Beliefs. Your Moments.
+
+### Colour palette
+
+- Warm Ivory: #FAF9F6
+- White: #FFFFFF
+- Deep Terracotta: #A9563F
+- Muted Saffron: #C58B46
+- Sage Green: #81917A
+- Charcoal: #292A28
+- Warm Grey: #77746F
+- Champagne: #E9DCC5
+
+Use the colours consistently and sparingly.
+
+### Design direction
+
+Create a premium, sophisticated, minimal, welcoming, and culturally inclusive experience.
+
+Use:
+- Elegant typography.
+- Beautiful whitespace.
+- Premium photography.
+- Refined cards.
+- Soft shadows.
+- Consistent spacing.
+- Subtle transitions.
+- Clean icons.
+- Rounded corners used consistently.
+- Beautiful empty states.
+- Clear visual hierarchy.
+
+Avoid:
+- Excessive gradients.
+- Too many decorative elements.
+- Religious clipart.
+- Cartoon-style religious illustrations.
+- Overly colourful screens.
+- Excessive animations.
+- Generic dashboard templates.
+- Unnecessary UI elements.
+
+The design must be religion-neutral at the application level. Do not use a Hindu temple, Om symbol, cross, crescent, or any other religion-specific symbol as the universal application logo.
+
+Use appropriate community-specific imagery only in relevant content sections.
+
+### User experience
+
+The application must be:
+- Easy to use for senior citizens.
+- Fast and responsive.
+- Accessible.
+- Easy to navigate.
+- Suitable for low-end Android devices.
+- Consistent across Android and iOS.
+
+Prioritise functionality, simplicity, and performance.
+
+---
+
+# 4. User Roles and Account Types
+
+Support multiple roles.
+
+### 4.1 Customer
+
+Customers can:
+- Discover practitioners.
+- Browse religious services.
+- Book appointments.
+- Attend events.
+- Register for courses.
+- Purchase or arrange required materials.
+- Chat with practitioners.
+- Make payments.
+- Review completed services.
+- Manage family members.
+- Save favourite practitioners and services.
+
+### 4.2 Religious Practitioner
+
+Practitioners can:
+- Create professional profiles.
+- Select the religions and traditions they are qualified to serve.
+- Upload qualifications and verification documents.
+- Add professional experience.
+- Add services.
+- Set pricing.
+- Manage availability.
+- Accept or reject bookings.
+- Manage appointments.
+- Communicate with customers.
+- Track earnings.
+- View reviews.
+
+Do not assume every religion uses the term priest or pandit. Practitioner titles, qualifications, and professional roles must be configurable.
+
+### 4.3 Event Organiser
+
+Any eligible user can organise an event.
+
+Organisers can:
+- Create events.
+- Invite practitioners.
+- Set event dates and locations.
+- Create free or paid registrations.
+- Manage attendees.
+- Track registrations.
+- Generate tickets and QR codes.
+- Manage attendance.
+
+### 4.4 Instructor / Educator
+
+Instructors can:
+- Create courses.
+- Upload learning materials.
+- Schedule live classes.
+- Create recorded lessons.
+- Manage students.
+- Track student progress.
+- Issue certificates where appropriate.
+
+### 4.5 Multiple Roles
+
+One user can have multiple roles.
+
+For example, a user can be both a customer and an event organiser.
+
+Allow role switching without requiring multiple accounts.
+
+---
+
+# 5. Registration and Onboarding
+
+Create an elegant onboarding and registration experience.
+
+### Step 1: Splash Screen
+
+Display:
+- My Rituals logo.
+- Tagline.
+- Elegant background.
+- Subtle loading animation.
+
+### Step 2: Welcome Screens
+
+Introduce the main benefits:
+- Discover trusted religious practitioners.
+- Book services.
+- Explore community events.
+- Learn from experienced educators.
+- Prepare for important occasions.
+
+Provide Skip and Continue options.
+
+### Step 3: Account Type
+
+Allow users to select:
+- I want to explore and book services.
+- I am a religious practitioner.
+- I want to teach or offer learning programmes.
+- I want to organise events.
+
+Users must be able to add additional roles later.
+
+### Step 4: Basic Information
+
+Collect:
+- Full name.
+- Mobile number.
+- Email address (optional).
+- Password or OTP-based authentication, depending on the selected authentication flow.
+
+Verify the mobile number using OTP.
+
+### Step 5: Religion Selection
+
+This is a critical feature.
+
+Ask:
+
+**"Which religion or community would you like to connect with?"**
+
+Provide configurable options, initially including:
+- Hinduism.
+- Islam.
+- Sikhism.
+- Christianity.
+- Buddhism.
+- Jainism.
+- Zoroastrianism.
+- Other.
+- Prefer not to disclose.
+
+Allow users to select one or multiple communities.
+
+Allow users to skip or change their preferences later.
+
+If relevant, ask an optional follow-up about:
+- Tradition.
+- Denomination.
+- Community.
+- Regional practices.
+
+These options must be configurable through backend data, not hardcoded in the mobile application.
+
+### Privacy requirements
+
+Religion and community preferences are sensitive personal information.
+
+- Explain why this information is requested.
+- Obtain appropriate consent.
+- Allow users to change or remove preferences.
+- Do not infer religion from names, photographs, locations, or other personal information.
+- Do not expose religion preferences publicly.
+- Never use this information for unrelated advertising.
+- Do not prevent users from exploring other communities.
+
+### Step 6: Language Selection
+
+Initially support:
+- English.
+- Hindi.
+
+Build the architecture for:
+- Bengali.
+- Marathi.
+- Gujarati.
+- Punjabi.
+- Tamil.
+- Telugu.
+- Kannada.
+- Malayalam.
+- Odia.
+- Assamese.
+- Urdu.
+
+Support right-to-left layouts where required.
+
+### Step 7: Location
+
+Allow users to:
+- Select a city.
+- Enter a PIN code.
+- Add an address.
+- Use device location with permission.
+
+Location must be optional unless needed for a particular service booking.
+
+### Step 8: Complete Registration
+
+After successful registration, redirect users to their personalised home screen.
+
+---
+
+# 6. Home Screen
+
+Create a beautiful, personalised home screen.
+
+### Header
+
+Display:
+- My Rituals branding.
+- Greeting, such as "Good Morning".
+- User's selected location.
+- Notification icon.
+- Profile shortcut.
+
+### Search
+
+A prominent search bar:
+
+"Search practitioners, services, events..."
+
+Support searching by:
+- Practitioner name.
+- Service name.
+- Religion.
+- Tradition.
+- Event.
+- Course.
+- Location.
+
+### Home screen sections
+
+Dynamically display:
+
+1. Personalised greeting.
+2. Search.
+3. Quick categories.
+4. Recommended practitioners.
+5. Popular services.
+6. Upcoming community events.
+7. Learning and courses.
+8. Recommended materials.
+9. Important upcoming religious dates.
+10. Recently viewed.
+11. Popular in your location.
+12. Explore all communities.
+
+Personalisation must be based on selected community preferences, location, interests, and previous activity where consented.
+
+Do not display irrelevant religion-specific content by default.
+
+Always provide an "Explore All Communities" option.
+
+---
+
+# 7. Discover Module
+
+Build a dedicated discovery experience.
+
+### Main categories
+
+Categories must be configurable from the backend.
+
+Examples:
+- Religious Practitioners.
+- Religious Services.
+- Events and Gatherings.
+- Learning and Education.
+- Spiritual Guidance.
+- Meditation and Wellness.
+- Community Activities.
+- Religious Materials.
+
+Do not assume every category is relevant to every religion.
+
+### Search filters
+
+Allow filtering by:
+- Religion.
+- Tradition or denomination.
+- Practitioner role.
+- Service category.
+- Location.
+- Distance.
+- Language.
+- Availability.
+- Experience.
+- Rating.
+- Price.
+- Verified status.
+
+Sorting:
+- Recommended.
+- Highest rated.
+- Most experienced.
+- Nearest.
+- Price low to high.
+- Price high to low.
+- Recently added.
+
+Selected community preferences should influence default recommendations, but users must be able to search across all communities.
+
+---
+
+# 8. Practitioner Profile
+
+Create a premium practitioner profile screen.
+
+### Profile information
+
+Display:
+- Profile photograph.
+- Name.
+- Professional or religious title.
+- Verified badge.
+- Relevant community or tradition.
+- Location.
+- Experience.
+- Languages.
+- Rating.
+- Reviews.
+
+### Profile sections
+
+1. About.
+2. Expertise.
+3. Qualifications.
+4. Professional experience.
+5. Services.
+6. Availability.
+7. Portfolio.
+8. Reviews.
+
+### Qualifications
+
+Allow practitioners to provide:
+- Qualification name.
+- Institution.
+- Specialisation.
+- Completion year.
+- Certificate or supporting document.
+
+Verification must be performed through a suitable review process.
+
+Qualification fields must be configurable for different communities and practitioner roles.
+
+### Actions
+
+- Book Now.
+- Contact.
+- Favourite.
+- Share Profile.
+
+Only display qualifications and community affiliations that are relevant and appropriately verified.
+
+---
+
+# 9. Religious Services and Booking
+
+Create a complete service booking module.
+
+### Service information
+
+Each service should contain:
+- Service name.
+- Description.
+- Religion/community.
+- Tradition.
+- Category.
+- Duration.
+- Price.
+- Required materials.
+- Preparation instructions.
+- Available modes.
+- Practitioner details.
+
+### Booking modes
+
+Support:
+- At customer's home.
+- At a venue.
+- At practitioner's location.
+- Online.
+
+### Booking workflow
+
+1. Select service.
+2. Select practitioner.
+3. Select booking mode.
+4. Enter location if applicable.
+5. Select date.
+6. Select available time slot.
+7. Add additional information.
+8. Review required materials.
+9. Review price.
+10. Apply coupon if available.
+11. Pay.
+12. Receive confirmation.
+
+### Booking management
+
+Allow users to:
+- View upcoming bookings.
+- View booking history.
+- Cancel bookings.
+- Request rescheduling.
+- View booking details.
+- Contact practitioners.
+- Download receipts.
+
+### Booking statuses
+
+Implement:
+- Draft.
+- Pending Payment.
+- Payment Failed.
+- Awaiting Acceptance.
+- Confirmed.
+- In Progress.
+- Completed.
+- Cancellation Requested.
+- Cancelled.
+- Refund Pending.
+- Refunded.
+- Disputed.
+
+Prevent double bookings using server-side availability validation and appropriate database locking.
+
+Cancellation, rescheduling, and refund policies must be configurable.
+
+---
+
+# 10. Events Module
+
+Users must be able to create and manage events.
+
+### Event categories
+
+Make categories configurable.
+
+Examples:
+- Religious gatherings.
+- Prayer meetings.
+- Festivals.
+- Celebrations.
+- Kathas and discourses.
+- Workshops.
+- Meditation sessions.
+- Conferences.
+- Educational programmes.
+- Charity activities.
+- Community gatherings.
+
+### Event creation
+
+Create a multi-step event creation wizard.
+
+Collect:
+- Event title.
+- Category.
+- Religion/community.
+- Tradition.
+- Description.
+- Banner image.
+- Event date.
+- Start and end time.
+- Venue.
+- City.
+- Online/offline/hybrid mode.
+- Organiser information.
+- Guest practitioners or speakers.
+- Registration capacity.
+- Registration deadline.
+- Free or paid registration.
+- Ticket pricing.
+
+### Event detail page
+
+Display:
+- Banner.
+- Title.
+- Description.
+- Organiser.
+- Date and time.
+- Venue or online link information.
+- Guest details.
+- Available tickets.
+- Registration button.
+
+### Registration
+
+Support:
+- Free registration.
+- Paid tickets.
+- Multiple ticket types.
+- Registration confirmation.
+- QR code tickets.
+- Attendance tracking.
+- Cancellation and refunds according to policy.
+
+### Organiser dashboard
+
+Display:
+- Created events.
+- Upcoming events.
+- Registrations.
+- Revenue.
+- Attendee information.
+- Attendance statistics.
+
+---
+
+# 11. Learning and Education Module
+
+Create a learning platform that supports different religious and community-specific educational programmes.
+
+### Course categories
+
+Examples:
+- Religious education.
+- Scriptures and teachings.
+- Language learning.
+- Meditation.
+- Spiritual development.
+- Traditional practices.
+- Community education.
+
+Categories and terminology must be configurable.
+
+### Course formats
+
+Support:
+- Recorded courses.
+- Live classes.
+- One-to-one sessions.
+- Group classes.
+- Workshops.
+- Downloadable learning resources.
+
+### Course details
+
+Display:
+- Course title.
+- Instructor.
+- Description.
+- Community or tradition.
+- Curriculum.
+- Lessons.
+- Duration.
+- Language.
+- Difficulty level.
+- Price.
+- Schedule.
+- Certificate availability.
+
+### Student features
+
+- Browse courses.
+- Enrol in courses.
+- Make payments.
+- Watch lessons.
+- Attend live classes.
+- Track progress.
+- Download permitted materials.
+- View certificates.
+
+### Instructor features
+
+- Create courses.
+- Add modules.
+- Upload lessons.
+- Upload PDFs.
+- Schedule live sessions.
+- Manage students.
+- Track course completion.
+
+Implement access control for paid content.
+
+---
+
+# 12. Religious Materials and Preparation Checklists
+
+Build a dedicated materials module.
+
+Do not assume all communities use the term "Samagri". Use a configurable, localised module name such as Materials, Resources, or Preparation Checklist.
+
+### Materials functionality
+
+- Browse materials.
+- Search materials.
+- View material details.
+- Save materials.
+- View service-specific checklists.
+- Mark items as arranged or purchased.
+- View quantities.
+- Read preparation instructions.
+- Download checklists as PDFs.
+- Share checklists.
+
+### Checklist structure
+
+Each checklist item should include:
+- Item name.
+- Quantity.
+- Unit.
+- Mandatory or optional.
+- Instructions.
+- Category.
+
+Materials must be linked to the appropriate service, religion, and tradition.
+
+Practitioners should be able to customise the checklist for their services.
+
+A marketplace for material suppliers can be introduced in a later enhancement.
+
+---
+
+# 13. Religious Calendar and Family Planner
+
+Create a calendar module displaying relevant dates and events.
+
+Features:
+- Community-specific calendars.
+- Regional calendar variations.
+- Important religious dates.
+- Upcoming festivals and observances.
+- Personal reminders.
+- Event reminders.
+- Booking reminders.
+
+Create an optional family planner where users can:
+- Add family members.
+- Manage family profiles.
+- Save important dates.
+- Create family reminders.
+- Manage bookings for family members.
+
+Do not assume one calendar system applies to every community.
+
+Calendar data must be validated and maintained through reliable, community-appropriate sources.
+
+---
+
+# 14. Chat and Communication
+
+Create secure communication between customers and practitioners.
+
+Features:
+- One-to-one chat.
+- Text messages.
+- Image sharing.
+- PDF sharing.
+- Message timestamps.
+- Read status.
+- Push notifications.
+- Booking-linked conversations.
+- Report and block options.
+
+Use an appropriate real-time messaging architecture.
+
+For online consultations and classes, support integration with a video conferencing provider.
+
+Do not expose private meeting links publicly.
+
+---
+
+# 15. Payments and Transactions
+
+Integrate Razorpay or another suitable payment gateway.
+
+Support:
+- UPI.
+- Debit cards.
+- Credit cards.
+- Net banking.
+- Supported wallets.
+
+Features:
+- Full payment.
+- Advance payment.
+- Remaining balance.
+- Coupons.
+- Discounts.
+- Refunds.
+- Payment receipts.
+- Invoice downloads.
+- Transaction history.
+- Payment retry.
+
+### Commission architecture
+
+Support configurable commissions:
+- Percentage-based.
+- Fixed amount.
+- Service-category based.
+- Practitioner-specific.
+
+Create the backend architecture for practitioner earnings and settlements.
+
+Never trust payment amounts or payment status received from the mobile application.
+
+Verify gateway payments and webhooks on the backend.
+
+Never store card details, CVV, or UPI PIN.
+
+Do not create an unregulated stored-value wallet.
+
+---
+
+# 16. Reviews and Ratings
+
+Allow customers to review services after completed bookings.
+
+Rating categories:
+- Professionalism.
+- Punctuality.
+- Communication.
+- Service quality.
+- Overall experience.
+
+Features:
+- Written reviews.
+- Star ratings.
+- Review moderation.
+- Report review.
+- Practitioner response.
+
+Only eligible completed bookings should allow reviews.
+
+---
+
+# 17. Notifications
+
+Implement push notifications and in-app notifications.
+
+Notification types:
+- OTP.
+- Booking confirmation.
+- Booking reminders.
+- Booking cancellation.
+- Payment confirmation.
+- Refund updates.
+- New messages.
+- Event reminders.
+- Event registration confirmation.
+- Course updates.
+- Live class reminders.
+- Important calendar dates.
+
+Allow users to manage notification preferences.
+
+Use SMS, email, and WhatsApp notifications only where appropriate and consented.
+
+---
+
+# 18. Customer Profile
+
+Create a comprehensive profile section.
+
+Include:
+- Personal information.
+- Profile photo.
+- Mobile number.
+- Email.
+- Preferred language.
+- Religion/community preferences.
+- Tradition preferences.
+- Saved addresses.
+- Family members.
+- My bookings.
+- Payment history.
+- My events.
+- Organised events.
+- My courses.
+- Favourites.
+- Downloads.
+- Reviews.
+- Notifications.
+- Privacy settings.
+- Help and support.
+- Terms and conditions.
+- Privacy policy.
+- Account deletion.
+
+Allow users to manage their preferences and personal information.
+
+---
+
+# 19. Practitioner Dashboard
+
+Build a mobile-first practitioner dashboard.
+
+Display:
+- Total bookings.
+- Pending bookings.
+- Upcoming appointments.
+- Completed services.
+- Total earnings.
+- Pending settlements.
+- Average rating.
+
+### Practitioner features
+
+- Manage profile.
+- Manage services.
+- Update prices.
+- Manage calendar.
+- Manage availability.
+- Accept or reject bookings.
+- Manage customers.
+- Upload qualifications.
+- Manage documents.
+- Manage portfolio.
+- View reviews.
+- View earnings.
+- View payment and settlement history.
+
+---
+
+# 20. Role-Based Navigation
+
+Create dynamic bottom navigation based on the user's active role.
+
+### Customer navigation
+
+1. Home.
+2. Discover.
+3. Events.
+4. Learning.
+5. Profile.
+
+Materials should be accessible from relevant home, discover, and service screens.
+
+### Practitioner navigation
+
+1. Dashboard.
+2. Bookings.
+3. Calendar.
+4. Earnings.
+5. Profile.
+
+### Organiser and instructor
+
+Provide their respective management screens without cluttering the customer navigation.
+
+Allow role switching from the profile section.
+
+---
+
+# 21. Backend and Database Architecture
+
+Build a scalable Laravel REST API.
+
+Use API versioning:
+
+`/api/v1/`
+
+Suggested modules:
+- Authentication.
+- Users.
+- Roles.
+- Permissions.
+- Religion management.
+- Tradition management.
+- Community categories.
+- Practitioner profiles.
+- Qualifications.
+- Services.
+- Search.
+- Bookings.
+- Availability.
+- Payments.
+- Commissions.
+- Settlements.
+- Events.
+- Registrations.
+- Courses.
+- Lessons.
+- Enrolments.
+- Materials.
+- Checklists.
+- Reviews.
+- Chat.
+- Notifications.
+- Calendar.
+- Family profiles.
+- Favourites.
+- Support.
+
+### Database
+
+Use MySQL with proper relational design.
+
+Create appropriate tables for:
+- Users.
+- Roles.
+- Permissions.
+- User roles.
+- User preferences.
+- Religions.
+- Traditions.
+- Denominations.
+- User religion preferences.
+- Practitioner profiles.
+- Practitioner qualifications.
+- Practitioner experiences.
+- Practitioner documents.
+- Practitioner languages.
+- Practitioner services.
+- Services.
+- Service categories.
+- Service availability.
+- Bookings.
+- Booking participants.
+- Booking materials.
+- Booking status history.
+- Transactions.
+- Refunds.
+- Commissions.
+- Settlements.
+- Events.
+- Event categories.
+- Event registrations.
+- Tickets.
+- Attendance.
+- Courses.
+- Course modules.
+- Lessons.
+- Enrolments.
+- Learning progress.
+- Materials.
+- Checklists.
+- Checklist items.
+- Conversations.
+- Messages.
+- Notifications.
+- Reviews.
+- Favourites.
+- Family members.
+- Addresses.
+- Consent records.
+- Audit logs.
+- Application settings.
+
+Use proper foreign keys, indexes, timestamps, and database constraints.
+
+Use relational many-to-many tables for religions, traditions, services, and practitioners.
+
+Never store multiple IDs as comma-separated values.
+
+Design the database so that adding a new religion, community, tradition, or category does not require code changes.
+
+---
+
+# 22. API Development Standards
+
+Implement:
+- Secure authentication.
+- Token-based sessions.
+- Request validation.
+- Authorisation.
+- Pagination.
+- Filtering.
+- Sorting.
+- Consistent JSON responses.
+- Proper HTTP status codes.
+- Centralised error handling.
+- API rate limiting.
+- Logging.
+- API documentation.
+
+All sensitive business operations must be validated on the backend.
+
+The mobile application must never independently determine:
+- Final booking prices.
+- Commission amounts.
+- Payment status.
+- Refund eligibility.
+- Practitioner verification status.
+- Booking availability.
+
+Use backend-authoritative data.
+
+---
+
+# 23. Security and Privacy
+
+Implement production-grade security.
+
+Requirements:
+- HTTPS.
+- Secure authentication.
+- Secure token storage.
+- OTP rate limiting.
+- Token expiry and revocation.
+- Role-based access control.
+- Input validation.
+- SQL injection protection.
+- XSS protection where relevant.
+- Secure document storage.
+- Private qualification documents.
+- Payment webhook verification.
+- Audit logs.
+- Database backups.
+- Data retention policies.
+- Account deletion.
+- Consent management.
+
+Follow India's Digital Personal Data Protection Act and applicable Rules.
+
+Do not expose:
+- Private phone numbers.
+- Private addresses.
+- Payment credentials.
+- Identity documents.
+- Unverified qualifications.
+- Private religion preferences.
+
+---
+
+# 24. Performance Requirements
+
+The application must be lightweight and fast.
+
+Implement:
+- Fast application startup.
+- Optimised images.
+- Lazy loading.
+- Pagination.
+- API response caching.
+- Efficient state management.
+- Minimal unnecessary API requests.
+- Background jobs.
+- Efficient FlatList/FlashList rendering.
+- Image caching.
+- Memory management.
+- Offline-friendly access to previously loaded non-sensitive content.
+- Skeleton loading states.
+- Retry mechanisms.
+- Proper error handling.
+
+Target smooth 60 FPS interactions on supported devices and test on low-end Android phones.
+
+Avoid unnecessary libraries and oversized dependencies.
+
+---
+
+# 25. Mobile Application Architecture
+
+Use a feature-based folder structure.
+
+Suggested structure:
+
+```text
+my-rituals/
+├── app/
+│   ├── (auth)/
+│   ├── (customer)/
+│   ├── (practitioner)/
+│   ├── (organiser)/
+│   ├── (instructor)/
+│   ├── booking/
+│   ├── events/
+│   ├── learning/
+│   └── profile/
+│
+├── src/
+│   ├── api/
+│   ├── components/
+│   ├── constants/
+│   ├── hooks/
+│   ├── navigation/
+│   ├── services/
+│   ├── store/
+│   ├── theme/
+│   ├── types/
+│   ├── utils/
+│   └── features/
+│       ├── auth/
+│       ├── home/
+│       ├── discover/
+│       ├── religion/
+│       ├── practitioner/
+│       ├── services/
+│       ├── booking/
+│       ├── events/
+│       ├── learning/
+│       ├── materials/
+│       ├── calendar/
+│       ├── chat/
+│       ├── payments/
+│       └── profile/
+│
+├── assets/
+├── tests/
+├── app.json
+├── package.json
+└── tsconfig.json
+```
+
+Maintain reusable components and consistent design tokens.
+
+---
+
+# 26. Quality Assurance
+
+Perform comprehensive testing.
+
+Test these complete workflows:
+
+1. New customer registration.
+2. OTP verification.
+3. Religion selection.
+4. Multi-religion preferences.
+5. Religion-based home personalisation.
+6. Explore all communities.
+7. Practitioner registration.
+8. Practitioner document upload.
+9. Practitioner verification.
+10. Service creation.
+11. Service search.
+12. Practitioner discovery.
+13. Booking creation.
+14. Availability validation.
+15. Payment success.
+16. Payment failure and retry.
+17. Booking cancellation.
+18. Refund.
+19. Event creation.
+20. Event registration.
+21. QR ticket generation.
+22. Course creation.
+23. Course enrolment.
+24. Learning progress.
+25. Materials checklist.
+26. Chat.
+27. Push notifications.
+28. Practitioner earnings.
+29. Role switching.
+30. Account deletion.
+31. Privacy and permission checks.
+
+Test both Android and iOS.
+
+---
+
+# 27. Development Phases
+
+Build the mobile application in the following order.
+
+### Phase 1A — Foundation and Branding
+- Project setup.
+- React Native and Expo setup.
+- Theme and design system.
+- Navigation.
+- Splash screen.
+- Onboarding.
+- Authentication.
+- Religion selection.
+- Language selection.
+- Location setup.
+
+### Phase 1B — User Profiles
+- Customer profiles.
+- Practitioner profiles.
+- Instructor profiles.
+- Organiser profiles.
+- Multiple roles.
+- Practitioner verification.
+
+### Phase 1C — Discovery
+- Home screen.
+- Discover.
+- Search.
+- Filters.
+- Categories.
+- Practitioner listing.
+- Practitioner details.
+- Services.
+
+### Phase 1D — Booking and Payments
+- Service booking.
+- Calendar.
+- Availability.
+- Payment gateway.
+- Booking management.
+- Cancellation.
+- Refunds.
+- Notifications.
+
+### Phase 1E — Events
+- Event discovery.
+- Event creation.
+- Event registration.
+- Ticket generation.
+- QR check-in.
+- Organiser dashboard.
+
+### Phase 1F — Learning
+- Course discovery.
+- Course creation.
+- Lessons.
+- Enrolments.
+- Live classes.
+- Progress tracking.
+
+### Phase 1G — Materials and Engagement
+- Materials.
+- Preparation checklists.
+- Religious calendar.
+- Family planner.
+- Chat.
+- Reviews.
+- Favourites.
+
+### Phase 1H — Finalisation
+- Performance optimisation.
+- Security testing.
+- Functional testing.
+- Android build.
+- iOS build.
+- Release preparation.
+
+---
+
+# 28. Deliverables
+
+At the completion of Phase 1, provide:
+
+1. Complete React Native mobile application source code.
+2. Android application build (APK/AAB).
+3. iOS application source and release-ready build configuration.
+4. Complete Laravel backend source code.
+5. MySQL database migrations.
+6. Database seeders.
+7. API documentation.
+8. Authentication and authorisation implementation.
+9. Payment gateway integration.
+10. Push notification integration.
+11. File and document upload integration.
+12. Testing documentation.
+13. Environment configuration example.
+14. Deployment documentation.
+15. Android release guide.
+16. iOS release guide.
+17. Technical architecture documentation.
+
+Keep the backend ready for Phase 2 web application integration. The future web application must reuse the same APIs, business logic, database, authentication, and permissions.
+
+---
+
+# 29. Important Development Instructions
+
+Follow these instructions throughout development:
+
+1. Do not create a web application in this phase.
+2. Do not create an admin web dashboard in this phase.
+3. Do not hardcode religion-specific categories or content in the mobile application.
+4. Make religions, traditions, categories, titles, services, and terminology backend-configurable.
+5. Do not make the application specific to Hinduism or any other single religion.
+6. Keep the design premium, clean, lightweight, and inclusive.
+7. Prioritise functionality and performance over unnecessary animations.
+8. Use reusable components.
+9. Write clean, maintainable TypeScript.
+10. Use proper API and database architecture.
+11. Implement real functionality rather than static mock screens.
+12. Do not use dummy data in production workflows.
+13. Provide loading, empty, success, and error states for all major screens.
+14. Validate all critical operations on the backend.
+15. Keep the architecture scalable for future web application development.
+16. Do not skip testing or security requirements.
+
+## Final Objective
+
+Deliver a complete, production-oriented Android and iOS application named **MY RITUALS** that serves people across all religions and communities in India.
+
+The experience should feel like a premium consumer technology product: simple, elegant, trustworthy, inclusive, fast, and easy to use.
+
+**Build Phase 1 as a complete mobile-first product. Keep the backend architecture ready for Phase 2, when we will build the web application and admin dashboard separately.**

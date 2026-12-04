@@ -1,0 +1,6 @@
+{
+  "name": "MY RITUALS",
+  "description": "Your Traditions. Your Beliefs. Your Moments. An inclusive multi-religion platform connecting communities across India with verified practitioners, religious services, community events, learning programmes, and preparation checklists.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
